@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ScienceLab AI – Smart Science Projects for Students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f3ee;--surface:#ffffff;--surface2:#f0ede5;
+  --ink:#141210;--ink2:#5a5650;--ink3:#9a9590;
+  --accent:#e85d26;--accent2:#2563eb;--accent3:#16a34a;
+  --eng:#7c3aed;--sch:#0891b2;
+  --border:#e2ddd6;--radius:10px;
+  --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+}
+[data-dark]{
+  --bg:#0d0f14;--surface:#141820;--surface2:#1a1f2e;
+  --ink:#f0ede5;--ink2:#8a8d96;--ink3:#555a66;
+  --border:#222836;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);min-height:100vh;transition:background .3s,color .3s}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font-body);cursor:pointer}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--bg);border-bottom:1px solid var(--border);height:60px;display:flex;align-items:center;padding:0 32px;gap:16px;transition:background .3s}
+.nav-logo{font-family:var(--font-head);font-weight:800;font-size:18px;color:var(--ink);display:flex;align-items:center;gap:8px;text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:6px 14px;border-radius:6px;font-size:13px;font-weight:500;color:var(--ink2);transition:background .15s,color .15s;text-decoration:none}
+.nav-links a:hover,.nav-links a.active{background:var(--surface2);color:var(--ink)}
+.nav-page-btns{display:flex;gap:8px;margin-left:12px}
+.nav-eng-btn{padding:7px 16px;background:var(--eng);color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:5px}
+.nav-sch-btn{padding:7px 16px;background:var(--sch);color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:5px}
+.nav-dark{padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;font-size:13px;color:var(--ink2);border:none}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px 48px;text-align:center;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:48px 48px;opacity:.5;pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--surface);border:1px solid var(--border);border-radius:50px;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:28px;animation:fadeUp .6s both}
+.hero-badge span{color:var(--accent);font-size:16px}
+h1.hero-title{font-family:var(--font-head);font-size:clamp(42px,8vw,88px);font-weight:800;line-height:1.05;color:var(--ink);animation:fadeUp .6s .1s both;max-width:900px}
+h1.hero-title em{color:var(--accent);font-style:normal}
+.hero-sub{font-size:clamp(15px,2vw,18px);color:var(--ink2);max-width:540px;margin:20px auto 40px;line-height:1.7;animation:fadeUp .6s .2s both;font-weight:300}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeUp .6s .3s both}
+.btn-primary{padding:13px 32px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;transition:transform .15s,opacity .15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-1px);opacity:.9}
+.btn-eng{padding:13px 32px;background:var(--eng);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;transition:transform .15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-eng:hover{transform:translateY(-1px);opacity:.9}
+.btn-sch{padding:13px 32px;background:var(--sch);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;transition:transform .15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-sch:hover{transform:translateY(-1px);opacity:.9}
+.btn-secondary{padding:13px 32px;background:var(--surface);border:1px solid var(--border);color:var(--ink);border-radius:8px;font-size:15px;font-weight:500;transition:background .15s;text-decoration:none}
+.btn-secondary:hover{background:var(--surface2)}
+.hero-stats{display:flex;gap:40px;margin-top:56px;animation:fadeUp .6s .4s both;flex-wrap:wrap;justify-content:center}
+.hero-stat{text-align:center}
+.hero-stat strong{display:block;font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--ink)}
+.hero-stat span{font-size:13px;color:var(--ink2);margin-top:2px}
+
+/* ── CHOOSE SECTION ── */
+#choose{background:var(--surface);border-top:1px solid var(--border);padding:80px 24px}
+.choose-inner{max-width:960px;margin:0 auto;text-align:center}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-title{font-family:var(--font-head);font-size:clamp(26px,4vw,42px);font-weight:800;color:var(--ink);line-height:1.15;margin-bottom:10px}
+.section-sub{font-size:15px;color:var(--ink2);font-weight:300;line-height:1.7;margin-bottom:40px}
+.choose-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.choose-card{border-radius:16px;padding:40px 32px;text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s;text-decoration:none;display:block}
+.choose-card:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.12)}
+.choose-card-eng{background:linear-gradient(135deg,#7c3aed 0%,#5b21b6 100%);color:#fff}
+.choose-card-sch{background:linear-gradient(135deg,#0891b2 0%,#0e7490 100%);color:#fff}
+.choose-icon{font-size:56px;margin-bottom:20px;display:block}
+.choose-card-title{font-family:var(--font-head);font-size:28px;font-weight:800;margin-bottom:10px}
+.choose-card-desc{font-size:15px;opacity:.85;line-height:1.7;margin-bottom:20px}
+.choose-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:50px;background:rgba(255,255,255,.2);font-size:12px;font-weight:600}
+.choose-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.choose-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:#fff;border-radius:8px;font-size:14px;font-weight:700;margin-top:4px}
+.choose-card-eng .choose-cta{color:var(--eng)}
+.choose-card-sch .choose-cta{color:var(--sch)}
+
+/* ── TRENDING ── */
+section{padding:80px 24px;max-width:1160px;margin:0 auto}
+.trend-scroll{display:flex;gap:16px;overflow-x:auto;padding:8px 0 16px;scrollbar-width:thin}
+.trend-scroll::-webkit-scrollbar{height:4px}
+.trend-scroll::-webkit-scrollbar-thumb{background:var(--border)}
+.trend-card{flex:0 0 280px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.trend-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.trend-card-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative}
+.trend-badge{position:absolute;top:10px;left:10px;padding:3px 10px;background:var(--accent);color:#fff;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase}
+.trend-card-body{padding:14px}
+.trend-card-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.3}
+.trend-card-meta{font-size:12px;color:var(--ink2)}
+.trend-card-tags{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+.tag{padding:3px 9px;background:var(--surface2);border-radius:4px;font-size:11px;font-weight:500;color:var(--ink2)}
+
+/* ── AI CHAT ── */
+#ai-section{background:var(--surface);border-top:1px solid var(--border)}
+.chat-wrap{max-width:820px;margin:0 auto;padding:80px 24px}
+.chat-box{background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;height:560px}
+.chat-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.chat-header-dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.chat-header-title{font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--ink)}
+.chat-header-status{font-size:12px;color:var(--accent3);margin-left:auto;font-weight:500}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.chat-messages::-webkit-scrollbar{width:4px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border)}
+.msg{max-width:80%;padding:12px 16px;border-radius:10px;font-size:14px;line-height:1.65;white-space:pre-wrap}
+.msg-assistant{background:var(--surface);border:1px solid var(--border);color:var(--ink);border-radius:10px 10px 10px 2px;align-self:flex-start}
+.msg-user{background:var(--accent2);color:#fff;border-radius:10px 10px 2px 10px;align-self:flex-end}
+.msg-projects{align-self:flex-start;max-width:100%;width:100%}
+.mini-proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.mini-proj{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;cursor:pointer;transition:.15s}
+.mini-proj:hover{border-color:var(--accent2)}
+.mini-proj-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;line-height:1.35}
+.mini-proj-tags{display:flex;gap:4px;flex-wrap:wrap}
+.typing-dots{display:flex;gap:5px;align-items:center;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;align-self:flex-start}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+.chat-input-row{padding:14px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.chat-input{flex:1;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:14px;color:var(--ink);outline:none;font-family:var(--font-body)}
+.chat-input::placeholder{color:var(--ink3)}
+.chat-send{padding:10px 18px;background:var(--accent2);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600}
+.chat-mic{padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:16px;color:var(--ink2)}
+.chat-mic.active{background:#fee2e2;color:var(--accent)}
+
+/* ── API KEY PANEL ── */
+.api-panel{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);border-radius:14px;padding:28px;margin-bottom:28px;border:1px solid rgba(255,255,255,.1)}
+.api-panel-title{font-family:var(--font-head);font-size:18px;font-weight:800;color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.api-panel-sub{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:18px}
+.api-input-row{display:flex;gap:10px;align-items:center}
+.api-input{flex:1;padding:10px 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;font-size:14px;color:#fff;outline:none;font-family:var(--font-body)}
+.api-input::placeholder{color:rgba(255,255,255,.35)}
+.api-save-btn{padding:10px 20px;background:#4285f4;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap}
+.api-status{margin-top:10px;font-size:13px;padding:8px 12px;border-radius:6px;display:none}
+.api-status.ok{background:rgba(22,163,74,.2);color:#4ade80;display:block}
+.api-status.err{background:rgba(239,68,68,.2);color:#f87171;display:block}
+.api-provider-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:rgba(66,133,244,.2);border:1px solid rgba(66,133,244,.3);border-radius:50px;font-size:11px;font-weight:700;color:#7eb8ff;margin-bottom:14px}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border-radius:14px;width:100%;max-width:700px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;transform:translateY(20px);transition:transform .2s}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-header{padding:22px 24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px}
+.modal-title{font-family:var(--font-head);font-size:18px;font-weight:800;color:var(--ink);flex:1;line-height:1.3}
+.modal-close{background:none;border:none;font-size:22px;color:var(--ink2);cursor:pointer;line-height:1;padding:2px}
+.modal-tabs{display:flex;border-bottom:1px solid var(--border);padding:0 24px}
+.modal-tab{padding:12px 16px;font-size:13px;font-weight:500;color:var(--ink2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:.15s}
+.modal-tab.active{color:var(--accent2);border-bottom-color:var(--accent2);font-weight:600}
+.modal-body{padding:24px;overflow-y:auto;flex:1}
+.modal-body h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:10px}
+.materials-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.mat-chip{padding:5px 12px;background:var(--surface2);border-radius:4px;font-size:12px;color:var(--ink)}
+.steps-list{display:flex;flex-direction:column;gap:14px}
+.step-item{display:flex;gap:14px}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:14px;color:var(--ink);line-height:1.65;padding-top:4px}
+.info-block{padding:14px 16px;border-radius:8px;margin-bottom:14px;font-size:14px;line-height:1.7}
+.info-science{background:#eff6ff;border-left:3px solid var(--accent2);color:#1e40af}
+.info-apply{background:#f0fdf4;border-left:3px solid var(--accent3);color:#166534}
+.info-safety{background:#fff7ed;border-left:3px solid #f59e0b;color:#92400e}
+[data-dark] .info-science{background:#1e2d40;color:#93c5fd}
+[data-dark] .info-apply{background:#14281a;color:#86efac}
+[data-dark] .info-safety{background:#2d1e0f;color:#fbbf24}
+.diff-badge{padding:3px 9px;border-radius:4px;font-size:11px;font-weight:600;flex-shrink:0}
+.diff-easy{background:#dcfce7;color:#15803d}
+.diff-medium{background:#fef9c3;color:#854d0e}
+.diff-hard{background:#fee2e2;color:#991b1b}
+
+/* ── FOOTER ── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.footer-logo{font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.footer-logo span{color:var(--accent)}
+.footer-links{display:flex;gap:20px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.footer-links a{font-size:13px;color:var(--ink2);text-decoration:none;padding:4px 12px;border-radius:6px;border:1px solid var(--border)}
+.footer-links a:hover{border-color:var(--accent2);color:var(--accent2)}
+footer p{font-size:13px;color:var(--ink2)}
+
+/* ── ANIMS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  nav{padding:0 16px}.nav-links{display:none}.nav-page-btns{gap:6px}
+  .nav-eng-btn,.nav-sch-btn{font-size:11px;padding:6px 10px}
+  h1.hero-title{font-size:36px}
+  .choose-cards{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">🔬 Science<span>Lab</span> AI</a>
+  <div class="nav-links">
+    <a href="#trending">Trending</a>
+    <a href="#choose">Explore</a>
+    <a href="#ai-section">AI Chat</a>
+  </div>
+  <div class="nav-page-btns">
+    <a href="engineering.html" class="nav-eng-btn">⚙️ Engineering</a>
+    <a href="school.html" class="nav-sch-btn">🏫 School</a>
+  </div>
+  <button class="nav-dark" id="darkBtn" onclick="toggleDark()">🌙</button>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-badge"><span>✦</span> India's #1 Science Project Platform — Powered by Google Gemini AI</div>
+  <h1 class="hero-title">Science Projects<br/>Powered by <em>AI</em></h1>
+  <p class="hero-sub">NCERT-aligned projects for every class, engineering experiments, and a Gemini-powered AI assistant — all in one place.</p>
+  <div class="hero-actions">
+    <a href="school.html" class="btn-sch">🏫 School Students</a>
+    <a href="engineering.html" class="btn-eng">⚙️ Engineering Students</a>
+    <a href="#ai-section" class="btn-secondary">Ask AI →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>500+</strong><span>Science Projects</span></div>
+    <div class="hero-stat"><strong>12</strong><span>NCERT Classes</span></div>
+    <div class="hero-stat"><strong>50+</strong><span>Engineering Topics</span></div>
+    <div class="hero-stat"><strong>Gemini</strong><span>AI Powered</span></div>
+  </div>
+</div>
+
+<!-- CHOOSE YOUR PATH -->
+<div id="choose">
+  <div class="choose-inner">
+    <div class="section-label">Choose Your Path</div>
+    <div class="section-title">Who Are You?</div>
+    <p class="section-sub">Get science project ideas tailored for your level — school curriculum or engineering college.</p>
+    <div class="choose-cards">
+      <a href="school.html" class="choose-card choose-card-sch">
+        <span class="choose-icon">🏫</span>
+        <div class="choose-card-title">School Students</div>
+        <div class="choose-card-desc">Classes 1–12, NCERT curriculum, science experiments, fair projects, practical labs and board exam topics.</div>
+        <div class="choose-tags">
+          <span class="choose-tag">📚 NCERT Aligned</span>
+          <span class="choose-tag">🔬 Lab Practicals</span>
+          <span class="choose-tag">🏆 Science Fairs</span>
+          <span class="choose-tag">📝 Board Prep</span>
+        </div>
+        <div class="choose-cta">Explore School Projects →</div>
+      </a>
+      <a href="engineering.html" class="choose-card choose-card-eng">
+        <span class="choose-icon">⚙️</span>
+        <div class="choose-card-title">Engineering Students</div>
+        <div class="choose-card-desc">B.Tech/Diploma mini projects, final year projects, IoT, ML, electronics, civil and mechanical experiments.</div>
+        <div class="choose-tags">
+          <span class="choose-tag">🤖 IoT & ML</span>
+          <span class="choose-tag">💡 Electronics</span>
+          <span class="choose-tag">🏗️ Civil & Mech</span>
+          <span class="choose-tag">🎓 Final Year</span>
+        </div>
+        <div class="choose-cta">Explore Engineering Projects →</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- TRENDING -->
+<div style="background:var(--bg);border-top:1px solid var(--border)" id="trending">
+<section>
+  <div class="section-label">What's Hot Right Now</div>
+  <div class="section-title">Trending Projects 🔥</div>
+  <p class="section-sub">Most popular science experiments chosen by students across India this week.</p>
+  <div class="trend-scroll" style="margin-top:28px" id="trendScroll"></div>
+</section>
+</div>
+
+<!-- AI CHAT -->
+<div id="ai-section">
+<div class="chat-wrap">
+  <div class="section-label" style="text-align:center">Powered by Google Gemini AI</div>
+  <div class="section-title" style="text-align:center;margin-bottom:6px">AI Project Recommender</div>
+  <p style="text-align:center;color:var(--ink2);font-size:14px;font-weight:300;margin-bottom:32px">Enter your Google AI Studio API key below, then ask for project recommendations!</p>
+
+  <!-- API KEY PANEL -->
+  <div class="api-panel">
+    <div class="api-provider-badge">🌟 Google Gemini AI</div>
+    <div class="api-panel-title">🔑 Connect Google AI Studio</div>
+    <div class="api-panel-sub">Get your free API key from <strong>aistudio.google.com</strong> → Get API Key → Create API Key</div>
+    <div class="api-input-row">
+      <input type="password" class="api-input" id="geminiKey" placeholder="Paste your Google AI Studio API key here (AIza...)"/>
+      <button class="api-save-btn" onclick="saveApiKey()">Connect ✓</button>
+    </div>
+    <div class="api-status" id="apiStatus"></div>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <div class="chat-header-dot"></div>
+      <div class="chat-header-title">ScienceLab AI <span style="font-size:11px;font-weight:400;color:var(--ink3);margin-left:4px">via Gemini</span></div>
+      <div class="chat-header-status" id="chatStatus">● Ready</div>
+    </div>
+    <div class="chat-messages" id="chatMsgs">
+      <div class="msg msg-assistant">👋 Hi! I'm your ScienceLab AI assistant powered by Google Gemini.
+
+Tell me:
+• Your class or engineering branch
+• Subject (Chemistry, Biology, Physics, Electronics…)
+• Difficulty (Easy / Medium / Hard)
+• Time available
+
+I'll recommend the best projects for you! 🚀</div>
+    </div>
+    <div class="chat-input-row">
+      <button class="chat-mic" id="chatMic" onclick="toggleChatMic()" title="Voice input">🎤</button>
+      <input class="chat-input" id="chatInput" placeholder="e.g. Class 9 physics medium difficulty, 1 hour..." onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button class="chat-send" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Science<span>Lab</span> AI</div>
+  <p>NCERT-aligned science projects for every student in India.<br/>Powered by Google Gemini AI · Built for curious minds.</p>
+  <div class="footer-links">
+    <a href="index.html">🏠 Home</a>
+    <a href="school.html">🏫 School Students</a>
+    <a href="engineering.html">⚙️ Engineering Students</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Project Title</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('overview',this)">Overview</button>
+      <button class="modal-tab" onclick="switchTab('procedure',this)">Procedure</button>
+      <button class="modal-tab" onclick="switchTab('science',this)">Science</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const TRENDING = [
+  {emoji:"🌋",title:"Baking Soda Volcano",class:"6–8",subject:"Chemistry",diff:"Easy",tags:["Acid-Base","Home"],color:"#fff0eb"},
+  {emoji:"🔋",title:"Potato Battery",class:"7–9",subject:"Physics",diff:"Easy",tags:["Electricity","Food"],color:"#f0f9ff"},
+  {emoji:"🌱",title:"Seed Germination Study",class:"5–7",subject:"Biology",diff:"Easy",tags:["Plants","Life Science"],color:"#f0fdf4"},
+  {emoji:"🌈",title:"DIY Spectroscope",class:"9–11",subject:"Physics",diff:"Medium",tags:["Light","Optics"],color:"#fdf4ff"},
+  {emoji:"💧",title:"Water Purification",class:"8–10",subject:"Chemistry",diff:"Medium",tags:["Environment","Filtration"],color:"#eff6ff"},
+  {emoji:"🧲",title:"Electromagnet",class:"7–9",subject:"Physics",diff:"Medium",tags:["Magnetism","Circuits"],color:"#fff7ed"},
+  {emoji:"🦠",title:"Yeast Fermentation",class:"10–12",subject:"Biology",diff:"Hard",tags:["Microbes","Biochemistry"],color:"#fdf2f8"},
+  {emoji:"⚡",title:"Electrolysis of Water",class:"9–11",subject:"Chemistry",diff:"Hard",tags:["Electrochemistry"],color:"#f0fdf4"},
+];
+
+const ALL_PROJECTS = [
+  {id:1,class:"6",subject:"Chemistry",title:"Baking Soda Volcano",diff:"Easy",time:"30 min",desc:"Classic acid-base reaction creating a dramatic fizzing eruption.",materials:["Baking soda","Vinegar","Dish soap","Food coloring","Clay"],procedure:["Build a volcano shape from clay around a small bottle.","Add baking soda, dish soap, and food coloring inside.","Pour vinegar quickly and observe the eruption.","Record observations about gas production."],science:"Baking soda (NaHCO₃) reacts with vinegar (CH₃COOH) to produce CO₂ gas, water, and sodium acetate.",application:"Fire extinguishers use CO₂ produced from similar reactions.",safety:"Work on a tray. Wear goggles."},
+  {id:2,class:"6",subject:"Biology",title:"Germination Jar",diff:"Easy",time:"1 week",desc:"Observe seeds sprouting and understand the conditions needed for germination.",materials:["Seeds","Glass jar","Cotton/tissue","Water","Labels"],procedure:["Line jar with damp cotton.","Place seeds between cotton and glass.","Keep near light; water daily.","Observe and record daily growth."],science:"Seeds need water, warmth, and oxygen to germinate.",application:"Agriculture uses controlled germination for crop planning.",safety:"Wash hands after handling soil."},
+  {id:3,class:"6",subject:"Physics",title:"Shadow Clock (Sundial)",diff:"Easy",time:"1 hr",desc:"Build a working sundial to understand Earth's rotation and shadow movement.",materials:["Cardboard","Pencil","Protractor","Compass","Marker"],procedure:["Draw a circle on cardboard.","Mark hour positions using a protractor.","Insert a pencil at center.","Place outdoors and mark shadows every hour."],science:"As Earth rotates, the Sun appears to move, casting changing shadows.",application:"GPS satellites use precise timing based on Earth's rotation.",safety:"Don't look directly at the Sun."},
+  {id:4,class:"7",subject:"Physics",title:"Potato Battery",diff:"Easy",time:"45 min",desc:"Generate electricity using a potato as an electrochemical cell.",materials:["Potato","Copper coin","Zinc nail","LED","Wires"],procedure:["Insert copper coin and zinc nail into potato halves.","Connect with wires in series.","Connect LED to the ends.","Observe the LED light up."],science:"The potato acts as an electrolyte. Zinc oxidizes, copper reduces, creating current.",application:"Same principle as AA batteries and fuel cells.",safety:"Low voltage — completely safe."},
+  {id:5,class:"8",subject:"Chemistry",title:"Rusting Factors Study",diff:"Medium",time:"1 week",desc:"Investigate which conditions cause iron to rust fastest.",materials:["Iron nails","Test tubes","Salt water","Boiled water","Oil"],procedure:["Set up 6 conditions: dry, fresh water, saltwater, boiled, oil-covered, boiled+sealed.","Insert one nail per tube.","Observe daily for 7 days.","Compare rust formation."],science:"Rusting requires both water and oxygen. Saltwater accelerates it by increasing conductivity.",application:"Ships, bridges use galvanization and cathodic protection.",safety:"Dispose of salt water properly."},
+  {id:6,class:"9",subject:"Biology",title:"Osmosis in Plant Cells",diff:"Medium",time:"2 hrs",desc:"Demonstrate osmosis by placing potato strips in salt water and fresh water.",materials:["Potato","Salt","Water","Two bowls","Ruler"],procedure:["Cut potato strips equally.","Place in saltwater and fresh water.","Leave for 2 hours.","Measure and compare."],science:"Osmosis moves water from low solute to high solute concentration through membranes.",application:"Kidney dialysis, food preservation with salt.",safety:"No safety concerns."},
+  {id:7,class:"10",subject:"Chemistry",title:"Electrolysis of Water",diff:"Hard",time:"2 hrs",desc:"Split water into hydrogen and oxygen using electrical current.",materials:["Water","Salt","9V battery","Pencils","Wires","Test tubes"],procedure:["Dissolve salt in water.","Connect pencils to battery terminals.","Submerge in water.","Collect gas bubbles in test tubes.","Test gases."],science:"H₂O splits into H₂ (cathode) and O₂ (anode) via electrolysis.",application:"Hydrogen fuel cells, industrial gas production.",safety:"Work in ventilated area. No open flames."},
+  {id:8,class:"11",subject:"Physics",title:"Simple Pendulum & g",diff:"Medium",time:"1.5 hrs",desc:"Calculate the acceleration due to gravity using a simple pendulum.",materials:["String (1m)","Metal bob","Stopwatch","Ruler","Stand"],procedure:["Attach bob to string.","Pull to 10° angle, release.","Time 20 oscillations.","Vary length; repeat.","Calculate g = 4π²L/T²."],science:"A pendulum's period depends only on length and gravity for small angles.",application:"Grandfather clocks, seismometers, Foucault pendulums.",safety:"Ensure the stand is stable."},
+  {id:9,class:"12",subject:"Biology",title:"DNA Extraction from Strawberry",diff:"Medium",time:"1 hr",desc:"Extract visible DNA strands from strawberries using household materials.",materials:["Strawberries","Salt","Dish soap","Cold alcohol","Zip bag","Filter"],procedure:["Mash strawberry with salt and soap.","Filter liquid into glass.","Slowly pour cold alcohol.","DNA precipitates as white strands.","Spool on a stick."],science:"Soap breaks cell membranes. Salt neutralizes DNA charge. Cold alcohol causes DNA to precipitate.",application:"DNA extraction is first step in PCR, genetic testing, forensic analysis.",safety:"Alcohol is flammable — no flames nearby."},
+];
+
+let chatHistory = [];
+let chatLoading = false;
+let chatMicActive = false;
+let chatRec = null;
+let modalProject = null;
+let modalTabId = "overview";
+let isDark = false;
+let geminiApiKey = localStorage.getItem("geminiApiKey") || "";
+
+// ── INIT ──
+window.onload = () => {
+  renderTrending();
+  if(geminiApiKey) {
+    document.getElementById("geminiKey").value = geminiApiKey;
+    showApiStatus("✅ API key loaded from memory! Ready to chat.", "ok");
+  }
+};
+
+// ── API KEY ──
+function saveApiKey(){
+  const key = document.getElementById("geminiKey").value.trim();
+  if(!key || !key.startsWith("AIza")){
+    showApiStatus("❌ Invalid key. It should start with 'AIza...'", "err");
+    return;
+  }
+  geminiApiKey = key;
+  localStorage.setItem("geminiApiKey", key);
+  showApiStatus("✅ Connected! Google Gemini AI is ready.", "ok");
+}
+
+function showApiStatus(msg, type){
+  const el = document.getElementById("apiStatus");
+  el.textContent = msg;
+  el.className = `api-status ${type}`;
+}
+
+// ── DARK MODE ──
+function toggleDark(){
+  isDark = !isDark;
+  if(isDark) document.body.setAttribute("data-dark","1");
+  else document.body.removeAttribute("data-dark");
+  document.getElementById("darkBtn").textContent = isDark ? "☀️" : "🌙";
+}
+
+// ── SCROLL ──
+function scrollTo(sel){ document.querySelector(sel).scrollIntoView({behavior:"smooth"}); }
+
+// ── TRENDING ──
+function renderTrending(){
+  const el = document.getElementById("trendScroll");
+  el.innerHTML = TRENDING.map((t,i)=>`
+    <div class="trend-card">
+      <div class="trend-card-img" style="background:${t.color}">
+        <span>${t.emoji}</span>
+        <div class="trend-badge">#${i+1} Trending</div>
+      </div>
+      <div class="trend-card-body">
+        <div class="trend-card-title">${t.title}</div>
+        <div class="trend-card-meta">Class ${t.class} · ${t.subject}</div>
+        <div class="trend-card-tags">
+          <span class="tag">${t.diff}</span>
+          ${t.tags.map(g=>`<span class="tag">${g}</span>`).join("")}
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+// ── AI CHAT (GEMINI) ──
+async function sendChat(){
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if(!text || chatLoading) return;
+  if(!geminiApiKey){
+    addMsg("assistant","⚠️ Please enter your Google AI Studio API key above to start chatting!");
+    return;
+  }
+  input.value = "";
+  chatLoading = true;
+  addMsg("user", text);
+  chatHistory.push({role:"user", parts:[{text}]});
+  showTyping();
+  document.getElementById("chatStatus").textContent = "● Thinking...";
+
+  const systemPrompt = `You are ScienceLab AI, a helpful science project recommender for Indian students (NCERT curriculum, school and engineering).
+
+Available projects: ${ALL_PROJECTS.map(p=>`"${p.title}" (Class ${p.class}, ${p.subject}, ${p.diff}, ${p.time})`).join("; ")}
+
+Respond warmly in 2-3 sentences, suggest matching projects, and end with encouragement. Be concise and student-friendly.`;
+
+  try {
+    const messages = [
+      {role:"user", parts:[{text: systemPrompt + "\n\nStudent says: " + text}]}
+    ];
+    if(chatHistory.length > 2){
+      // add prior context
+    }
+
+    let modelName = "models/gemini-1.5-flash";
+    try {
+      const mRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${geminiApiKey}`);
+      const mData = await mRes.json();
+      if(mData.models) {
+        const valid = mData.models.find(m => m.supportedGenerationMethods?.includes("generateContent") && m.name.includes("gemini"));
+        if(valid) modelName = valid.name;
+      }
+    } catch(err) {}
+
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${geminiApiKey}`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        contents: messages,
+        generationConfig:{maxOutputTokens:500, temperature:0.7}
+      })
+    });
+    const data = await res.json();
+    hideTyping();
+    if(data.error){
+      addMsg("assistant", `❌ API Error: ${data.error.message}\n\nPlease check your API key.`);
+    } else {
+      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "I couldn't get a response. Try again!";
+      addMsg("assistant", reply);
+      chatHistory.push({role:"model", parts:[{text:reply}]});
+    }
+  } catch(e){
+    hideTyping();
+    addMsg("assistant","❌ Network error. Check your connection and API key, then try again.");
+  }
+  chatLoading = false;
+  document.getElementById("chatStatus").textContent = "● Ready";
+}
+
+function addMsg(role, content){
+  const msgs = document.getElementById("chatMsgs");
+  const div = document.createElement("div");
+  div.className = `msg msg-${role}`;
+  div.textContent = content;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping(){
+  const msgs = document.getElementById("chatMsgs");
+  const div = document.createElement("div");
+  div.className = "typing-dots"; div.id = "typingDots";
+  div.innerHTML = `<div class="dot"></div><div class="dot"></div><div class="dot"></div>`;
+  msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+}
+function hideTyping(){ const d=document.getElementById("typingDots");if(d)d.remove(); }
+
+function toggleChatMic(){
+  if(!('SpeechRecognition' in window)&&!('webkitSpeechRecognition' in window)){
+    alert("Voice input requires Chrome browser."); return;
+  }
+  const btn = document.getElementById("chatMic");
+  if(chatMicActive){ if(chatRec)chatRec.stop(); chatMicActive=false; btn.classList.remove("active"); return; }
+  const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+  chatRec = new SR(); chatRec.lang="en-IN"; chatRec.interimResults=false;
+  chatRec.onstart=()=>{ chatMicActive=true; btn.classList.add("active"); };
+  chatRec.onend=()=>{ chatMicActive=false; btn.classList.remove("active"); };
+  chatRec.onresult=e=>{ document.getElementById("chatInput").value=e.results[0][0].transcript; };
+  chatRec.start();
+}
+
+// ── MODAL ──
+function openModal(p){
+  modalProject = p; modalTabId = "overview";
+  document.getElementById("modalTitle").textContent = p.title;
+  document.querySelectorAll(".modal-tab").forEach((t,i)=>t.classList.toggle("active",i===0));
+  renderModalBody();
+  document.getElementById("modalOverlay").classList.add("open");
+}
+function closeModal(){ document.getElementById("modalOverlay").classList.remove("open"); }
+function switchTab(id,el){
+  modalTabId=id;
+  document.querySelectorAll(".modal-tab").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active"); renderModalBody();
+}
+function renderModalBody(){
+  const p=modalProject; const b=document.getElementById("modalBody");
+  if(modalTabId==="overview"){
+    b.innerHTML=`<h4>Materials Needed</h4><div class="materials-list">${p.materials.map(m=>`<span class="mat-chip">${m}</span>`).join("")}</div>
+    <div class="info-block info-safety">⚠️ <strong>Safety:</strong> ${p.safety}</div>
+    <h4 style="margin-top:16px">Why This Project?</h4><p style="font-size:14px;color:var(--ink2);line-height:1.7">${p.desc} Time: <strong>${p.time}</strong>.</p>`;
+  } else if(modalTabId==="procedure"){
+    b.innerHTML=`<div class="steps-list">${p.procedure.map((s,i)=>`<div class="step-item"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></div>`).join("")}</div>`;
+  } else {
+    b.innerHTML=`<div class="info-block info-science"><strong>Scientific Explanation:</strong><br/>${p.science}</div>
+    <div class="info-block info-apply"><strong>Real-Life Application:</strong><br/>${p.application}</div>`;
+  }
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("visible"); });
+},{threshold:.15});
+document.querySelectorAll(".fade-in").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>School Students – ScienceLab AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f0f9ff;--surface:#ffffff;--surface2:#e0f2fe;
+  --ink:#082f49;--ink2:#0e7490;--ink3:#67e8f9;
+  --accent:#0891b2;--accent2:#0e7490;--accent3:#16a34a;
+  --border:#bae6fd;--radius:10px;
+  --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+}
+[data-dark]{
+  --bg:#020c14;--surface:#071c2c;--surface2:#0c2a3d;
+  --ink:#e0f2fe;--ink2:#7dd3fc;--ink3:#0e7490;
+  --border:#0e4f6b;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);min-height:100vh;transition:background .3s,color .3s}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font-body);cursor:pointer}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--bg);border-bottom:1px solid var(--border);height:60px;display:flex;align-items:center;padding:0 32px;gap:16px;transition:background .3s}
+.nav-logo{font-family:var(--font-head);font-weight:800;font-size:18px;color:var(--ink);display:flex;align-items:center;gap:8px;text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-back{padding:7px 16px;background:var(--surface);border:1px solid var(--border);border-radius:7px;font-size:12px;font-weight:600;color:var(--ink2);text-decoration:none;display:flex;align-items:center;gap:5px}
+.nav-eng-link{padding:7px 16px;background:#7c3aed;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:5px}
+.nav-dark{padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;font-size:13px;color:var(--ink2);border:none;margin-left:auto}
+
+/* ── PAGE HERO ── */
+.page-hero{padding:100px 24px 60px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#0891b2 0%,#0e7490 50%,#164e63 100%)}
+.page-hero-pattern{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.page-hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:50px;font-size:12px;font-weight:600;color:#fff;margin-bottom:20px}
+.page-hero h1{font-family:var(--font-head);font-size:clamp(36px,6vw,72px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:16px}
+.page-hero h1 em{color:#67e8f9;font-style:normal}
+.page-hero p{font-size:17px;color:rgba(255,255,255,.8);max-width:520px;margin:0 auto 32px;line-height:1.7;font-weight:300}
+.page-hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-item strong{display:block;font-family:var(--font-head);font-size:28px;font-weight:800;color:#fff}
+.stat-item span{font-size:12px;color:rgba(255,255,255,.7)}
+
+/* ── SECTION ── */
+.container{max-width:1160px;margin:0 auto;padding:60px 24px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-title{font-family:var(--font-head);font-size:clamp(24px,4vw,38px);font-weight:800;color:var(--ink);line-height:1.15;margin-bottom:10px}
+.section-sub{font-size:15px;color:var(--ink2);font-weight:300;line-height:1.7;margin-bottom:28px}
+
+/* ── CLASS GRID ── */
+.class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:20px}
+.class-card{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:18px;cursor:pointer;transition:border-color .15s,transform .15s;text-align:center}
+.class-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.class-card.active{border-color:var(--accent);background:var(--surface2)}
+.class-card-num{font-family:var(--font-head);font-size:32px;font-weight:800;color:var(--accent)}
+.class-card-label{font-size:12px;color:var(--ink2);margin-top:2px;font-weight:500}
+.class-card-count{font-size:11px;color:var(--ink3);margin-top:6px}
+
+/* ── FILTERS ── */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.filter-pill{padding:7px 16px;border-radius:50px;border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;background:var(--surface);transition:.15s}
+.filter-pill:hover,.filter-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ── PROJECTS GRID ── */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:16px}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.project-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(8,145,178,.12)}
+.project-card-header{padding:18px 18px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.project-card-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--ink);line-height:1.35;flex:1}
+.diff-badge{padding:3px 9px;border-radius:4px;font-size:11px;font-weight:600;flex-shrink:0}
+.diff-easy{background:#dcfce7;color:#15803d}
+.diff-medium{background:#fef9c3;color:#854d0e}
+.diff-hard{background:#fee2e2;color:#991b1b}
+.project-card-body{padding:12px 18px 18px}
+.project-card-desc{font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:12px}
+.project-card-footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.p-tag{padding:3px 9px;background:var(--surface2);border-radius:4px;font-size:11px;color:var(--ink2)}
+.view-btn{margin-left:auto;padding:7px 16px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.view-btn:hover{opacity:.85}
+
+/* ── AI HELPER ── */
+.ai-helper{background:linear-gradient(135deg,#0891b2,#164e63);border-radius:16px;padding:32px;margin:40px 0;color:#fff}
+.ai-helper h3{font-family:var(--font-head);font-size:22px;font-weight:800;margin-bottom:8px}
+.ai-helper p{font-size:14px;opacity:.8;margin-bottom:20px;line-height:1.7}
+.ai-helper-input{width:100%;padding:12px 16px;border-radius:8px;border:none;font-size:14px;font-family:var(--font-body);outline:none;margin-bottom:12px;background:rgba(255,255,255,.15);color:#fff}
+.ai-helper-input::placeholder{color:rgba(255,255,255,.5)}
+.ai-helper-btn{padding:11px 24px;background:#fff;color:#0891b2;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.ai-helper-btn:hover{opacity:.9}
+.ai-result{margin-top:16px;padding:16px;background:rgba(255,255,255,.1);border-radius:8px;font-size:14px;line-height:1.7;display:none;border:1px solid rgba(255,255,255,.2)}
+.ai-result.show{display:block}
+.typing-inline{display:inline-block;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border-radius:16px;width:100%;max-width:700px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;transform:translateY(20px);transition:transform .2s}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-header{padding:22px 24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;background:linear-gradient(135deg,#0891b2,#164e63)}
+.modal-title{font-family:var(--font-head);font-size:18px;font-weight:800;color:#fff;flex:1;line-height:1.3}
+.modal-close{background:rgba(255,255,255,.2);border:none;font-size:18px;color:#fff;cursor:pointer;border-radius:6px;padding:4px 8px;line-height:1}
+.modal-tabs{display:flex;border-bottom:1px solid var(--border);padding:0 24px}
+.modal-tab{padding:12px 16px;font-size:13px;font-weight:500;color:var(--ink2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:.15s}
+.modal-tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.modal-body{padding:24px;overflow-y:auto;flex:1}
+.modal-body h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:10px}
+.materials-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.mat-chip{padding:5px 12px;background:var(--surface2);border-radius:4px;font-size:12px;color:var(--ink);border:1px solid var(--border)}
+.steps-list{display:flex;flex-direction:column;gap:14px}
+.step-item{display:flex;gap:14px}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:14px;color:var(--ink);line-height:1.65;padding-top:5px}
+.info-block{padding:14px 16px;border-radius:8px;margin-bottom:14px;font-size:14px;line-height:1.7}
+.info-science{background:#eff6ff;border-left:3px solid #2563eb;color:#1e40af}
+.info-apply{background:#f0fdf4;border-left:3px solid #16a34a;color:#166534}
+.info-safety{background:#fff7ed;border-left:3px solid #f59e0b;color:#92400e}
+[data-dark] .info-science{background:#1e2d40;color:#93c5fd}
+[data-dark] .info-apply{background:#14281a;color:#86efac}
+[data-dark] .info-safety{background:#2d1e0f;color:#fbbf24}
+
+/* ── FOOTER ── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:32px 24px;text-align:center}
+.footer-logo{font-family:var(--font-head);font-size:18px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.footer-logo span{color:var(--accent)}
+.footer-links{display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.footer-links a{font-size:13px;color:var(--ink2);text-decoration:none;padding:4px 12px;border-radius:6px;border:1px solid var(--border)}
+.footer-links a:hover{border-color:var(--accent);color:var(--accent)}
+footer p{font-size:13px;color:var(--ink2)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){
+  nav{padding:0 16px}
+  .class-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">🔬 Science<span>Lab</span></a>
+  <a href="index.html" class="nav-back">← Home</a>
+  <a href="engineering.html" class="nav-eng-link">⚙️ Engineering →</a>
+  <button class="nav-dark" id="darkBtn" onclick="toggleDark()">🌙</button>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-badge">🏫 School Students Portal</div>
+  <h1>Science Projects<br/>for <em>Classes 1–12</em></h1>
+  <p>NCERT-aligned experiments, practical labs, science fair ideas — all organized by class and subject. Find the perfect project in seconds!</p>
+  <div class="page-hero-stats">
+    <div class="stat-item"><strong>300+</strong><span>School Projects</span></div>
+    <div class="stat-item"><strong>12</strong><span>NCERT Classes</span></div>
+    <div class="stat-item"><strong>8</strong><span>Subjects</span></div>
+    <div class="stat-item"><strong>AI</strong><span>Gemini Powered</span></div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <!-- AI HELPER -->
+  <div class="ai-helper" id="aiHelper">
+    <h3>🤖 Ask AI for Your Class</h3>
+    <p>Tell Gemini AI your class and what topic you want to explore — it'll suggest the best projects instantly!</p>
+    <input type="text" class="ai-helper-input" id="aiPrompt" placeholder="e.g. Class 8 chemistry easy project, science fair idea Class 10..."/>
+    <button class="ai-helper-btn" onclick="askAI()">✨ Get AI Suggestions</button>
+    <div class="ai-result" id="aiResult"></div>
+  </div>
+
+  <!-- CLASS SELECTOR -->
+  <div class="section-label">NCERT Curriculum</div>
+  <div class="section-title">Choose Your Class</div>
+  <p class="section-sub">Click on your class to see relevant NCERT-aligned science projects.</p>
+  <div class="class-grid" id="classGrid"></div>
+
+  <!-- SUBJECT FILTER -->
+  <div style="margin-top:40px">
+    <div class="section-label">Filter by Subject</div>
+    <div class="filter-bar" id="subjectPills"></div>
+  </div>
+
+  <!-- DIFFICULTY FILTER -->
+  <div>
+    <div class="section-label">Filter by Difficulty</div>
+    <div class="filter-bar" id="diffPills">
+      <div class="filter-pill active" onclick="selectDiff('All', this)">All Levels</div>
+      <div class="filter-pill" onclick="selectDiff('Easy', this)">🟢 Easy</div>
+      <div class="filter-pill" onclick="selectDiff('Medium', this)">🟡 Medium</div>
+      <div class="filter-pill" onclick="selectDiff('Hard', this)">🔴 Hard</div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="projects-grid" id="projectsGrid"></div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Science<span>Lab</span> AI</div>
+  <p>NCERT-aligned science projects for Classes 1–12 · Powered by Google Gemini AI</p>
+  <div class="footer-links">
+    <a href="index.html">🏠 Home</a>
+    <a href="school.html">🏫 School</a>
+    <a href="engineering.html">⚙️ Engineering</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('overview',this)">📋 Overview</button>
+      <button class="modal-tab" onclick="switchTab('procedure',this)">🔬 Procedure</button>
+      <button class="modal-tab" onclick="switchTab('science',this)">🧠 Science</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const CLASS_DATA = {
+  "1":{label:"Class 1",count:12,subjects:["EVS"]},
+  "2":{label:"Class 2",count:15,subjects:["EVS"]},
+  "3":{label:"Class 3",count:18,subjects:["EVS","Science"]},
+  "4":{label:"Class 4",count:20,subjects:["EVS","Science"]},
+  "5":{label:"Class 5",count:22,subjects:["Science"]},
+  "6":{label:"Class 6",count:30,subjects:["Science","Biology","Chemistry","Physics"]},
+  "7":{label:"Class 7",count:34,subjects:["Science","Biology","Chemistry","Physics"]},
+  "8":{label:"Class 8",count:36,subjects:["Science","Biology","Chemistry","Physics"]},
+  "9":{label:"Class 9",count:40,subjects:["Biology","Chemistry","Physics","Maths"]},
+  "10":{label:"Class 10",count:44,subjects:["Biology","Chemistry","Physics","Maths"]},
+  "11":{label:"Class 11",count:50,subjects:["Biology","Chemistry","Physics","Maths","CS"]},
+  "12":{label:"Class 12",count:50,subjects:["Biology","Chemistry","Physics","Maths","CS"]},
+};
+
+const ALL_PROJECTS = [
+  {id:1,class:"6",subject:"Chemistry",title:"Baking Soda Volcano",diff:"Easy",time:"30 min",desc:"Classic acid-base reaction creating a dramatic fizzing eruption. Great for science fairs!",materials:["Baking soda","Vinegar","Dish soap","Food coloring","Clay"],procedure:["Build a volcano shape from clay around a small bottle.","Add baking soda, dish soap, and food coloring inside.","Pour vinegar quickly and observe the eruption.","Record observations about gas production and color."],science:"Baking soda (NaHCO₃) reacts with vinegar (CH₃COOH) to produce CO₂ gas, water, and sodium acetate. The rapid gas expansion creates the dramatic eruption effect.",application:"Fire extinguishers use CO₂. Antacids use baking soda to neutralize stomach acid.",safety:"Work on a tray. Wear goggles to protect your eyes."},
+  {id:2,class:"6",subject:"Biology",title:"Germination Jar",diff:"Easy",time:"1 week",desc:"Observe seeds sprouting and understand what conditions are needed for germination.",materials:["Bean seeds","Glass jar","Cotton wool","Water","Labels and pen"],procedure:["Line jar with damp cotton wool.","Place seeds between cotton and glass, visible from outside.","Keep near a window; add water daily.","Observe and record growth for 7 days.","Compare seeds in light vs dark."],science:"Seeds need water, warmth, and oxygen to germinate. Water activates enzymes that break down stored food (starch) for the embryo.",application:"Farmers use controlled germination for crop planning and seed quality testing.",safety:"Wash hands after handling seeds."},
+  {id:3,class:"6",subject:"Physics",title:"Shadow Clock (Sundial)",diff:"Easy",time:"1 hr",desc:"Build a working sundial and learn how Earth's rotation makes shadows move predictably.",materials:["Thick cardboard","Pencil or stick","Protractor","Compass","Markers"],procedure:["Draw a circle on the cardboard.","Mark hour positions (every 15°) using a protractor.","Insert a pencil vertically at the center.","Place outdoors, align North.","Mark shadows every hour for accuracy."],science:"As Earth rotates on its axis, the Sun appears to move across the sky. Sundials use the predictable angular motion (15°/hour) to tell time.",application:"GPS timing, ancient navigation, and even atomic clocks relate to Earth's rotation principles.",safety:"Never look directly at the Sun. Work in shade when adjusting."},
+  {id:4,class:"7",subject:"Physics",title:"Potato Battery",diff:"Easy",time:"45 min",desc:"Generate enough electricity to light an LED using a potato as an electrochemical cell.",materials:["2 potatoes","Copper coin or wire","Zinc nail","Small LED","Connecting wires","Knife"],procedure:["Cut potato in half carefully.","Insert copper coin into one half.","Insert zinc nail into the same half, not touching copper.","Repeat for second half.","Connect halves in series.","Attach LED — it glows!"],science:"The potato's acidic juice acts as an electrolyte. Zinc (anode) loses electrons; copper (cathode) gains them, creating a 0.5V potential difference per cell.",application:"Same principle as commercial AA batteries, fuel cells in electric vehicles, and biological cells.",safety:"Adult supervision for cutting. Low voltage — completely safe to touch."},
+  {id:5,class:"7",subject:"Biology",title:"Leaf Chromatography",diff:"Easy",time:"2 hrs",desc:"Separate the hidden pigments inside leaves and discover why leaves change color in autumn.",materials:["Fresh green leaves","Rubbing alcohol (70%)","White coffee filter paper","Glass jar","Pencil","Scissors"],procedure:["Tear leaves and soak in alcohol for 1–2 hours.","Cut a filter paper strip and dip end in the green liquid.","Suspend strip without touching liquid.","Wait as pigments travel up.","Identify bands: dark green (chlorophyll), yellow, orange."],science:"Paper chromatography separates pigments by molecular size and polarity. Chlorophyll, carotenoids, and xanthophylls travel at different speeds.",application:"Forensics, drug testing, food quality analysis, and blood tests all use chromatography.",safety:"Rubbing alcohol is flammable. No flames. Work with ventilation."},
+  {id:6,class:"7",subject:"Chemistry",title:"Crystal Garden",diff:"Medium",time:"3 days",desc:"Grow colorful salt crystals and learn about supersaturation and nucleation in chemistry.",materials:["Table salt or alum (potash alum)","Hot water","String","Pencil","Food coloring","Glass"],procedure:["Dissolve as much salt as possible in very hot water (supersaturated).","Add food coloring.","Pour into glass carefully.","Tie string to pencil; suspend in solution.","Leave undisturbed 3 days — don't move it!"],science:"As solution cools, it can no longer hold dissolved salt. Molecules arrange into regular geometric lattice patterns — nucleation and crystal growth.",application:"Semiconductor chips, gemstones, pharmaceutical tablets, and solar cells all involve controlled crystal growth.",safety:"Handle hot water carefully with adult help."},
+  {id:7,class:"8",subject:"Chemistry",title:"Rusting Factors Study",diff:"Medium",time:"1 week",desc:"Scientifically investigate which environmental conditions cause iron to rust fastest.",materials:["6 iron nails","6 test tubes or jars","Salt","Distilled water","Cooking oil","Labels"],procedure:["Prepare 6 conditions: (1) dry, (2) fresh water, (3) salt water, (4) boiled water, (5) oil-covered, (6) boiled+sealed.","Insert one nail per jar.","Observe and photograph daily for 7 days.","Rate rust on scale 0–5.","Create a bar chart of results."],science:"Rust = Fe₂O₃·xH₂O, formed by electrochemical corrosion requiring BOTH water and oxygen. Salt water increases ionic conductivity, dramatically speeding corrosion.",application:"Bridge engineers, ship designers, and pipeline builders use galvanization, paint coatings, and cathodic protection.",safety:"Dispose of salt water properly. Don't drink the experiment liquids."},
+  {id:8,class:"8",subject:"Physics",title:"Electromagnet Strength",diff:"Medium",time:"1 hr",desc:"Build an electromagnet and investigate what factors affect its strength — coils, current, core.",materials:["Iron nail (large)","Insulated copper wire (2m)","9V battery","Paper clips","Cardboard","Tape"],procedure:["Wind copper wire tightly around nail (30 coils).","Connect wire ends to battery.","Count paper clips picked up.","Try 60 coils, compare.","Try steel bolt vs iron nail."],science:"Electric current creates a magnetic field. More coils = stronger field. Ferromagnetic materials (iron) align their domains, amplifying the magnetic effect (permeability).",application:"Electric motors, MRI machines, electric bells, cranes in junkyards, and speakers all use electromagnets.",safety:"Battery may get warm. Disconnect after each experiment."},
+  {id:9,class:"9",subject:"Biology",title:"Osmosis in Plant Cells",diff:"Medium",time:"2 hrs",desc:"Demonstrate osmosis using potato strips and understand how cells regulate water balance.",materials:["1 large potato","Salt","Distilled water","2 bowls","Ruler","Kitchen scale"],procedure:["Cut 6 equal potato strips (exactly 5cm each).","Prepare: bowl 1 = distilled water, bowl 2 = 20% salt solution.","Measure and weigh all strips precisely.","Submerge 3 strips in each bowl for 2 hours.","Re-measure and weigh.","Calculate % change."],science:"Osmosis: water moves across semi-permeable membranes from low solute concentration to high. In salt water, cells lose water (plasmolysis). In fresh water, cells gain water (turgid).",application:"IV saline solutions, kidney dialysis, food preservation (pickling), and agricultural irrigation all rely on osmosis principles.",safety:"No safety concerns. Can eat the potato afterward if clean utensils used."},
+  {id:10,class:"10",subject:"Chemistry",title:"Electrolysis of Water",diff:"Hard",time:"2 hrs",desc:"Split water molecules into hydrogen and oxygen gases using electrical current and observe redox reactions.",materials:["Distilled water","Baking soda (electrolyte)","9V battery","2 pencils","Wires with clips","2 test tubes","Trough"],procedure:["Sharpen both ends of pencils to expose graphite.","Fill trough with water + baking soda solution.","Connect pencils to battery (+) and (−).","Fill test tubes with water, invert over pencils.","Collect gases for 15 minutes.","Test H₂ with lit splint (pop!). Test O₂ with glowing splint (relights)."],science:"2H₂O → 2H₂ + O₂. Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻ (reduction). Anode: 2H₂O → O₂ + 4H⁺ + 4e⁻ (oxidation). H₂:O₂ ratio = 2:1.",application:"Hydrogen fuel cells for clean energy, industrial oxygen production, and the ozone layer are all related.",safety:"Work in ventilated area. No open flames until gas test. Adult supervision required."},
+  {id:11,class:"11",subject:"Physics",title:"Simple Pendulum & g",diff:"Medium",time:"1.5 hrs",desc:"Calculate the acceleration due to gravity (g) using a simple pendulum with high precision.",materials:["String (1m)","Heavy metal bob","Stopwatch","Meter ruler","Retort stand","Protractor"],procedure:["Attach bob to string at exact 1.0m length.","Pull to exactly 10° (small angle approximation).","Release; time 20 complete oscillations precisely.","Repeat 3 times; average.","Reduce length to 0.75m, 0.50m; repeat.","Plot T² vs L graph; gradient = 4π²/g."],science:"T = 2π√(L/g) for small angles. Squaring: T² = (4π²/g)L. A straight-line graph through origin confirms this linear relationship. Slope gives g.",application:"Grandfather clocks, Foucault pendulums (demonstrating Earth's rotation), and seismometers all use pendulum physics.",safety:"Secure the stand firmly. Keep swing angle ≤15° for accuracy."},
+  {id:12,class:"12",subject:"Biology",title:"DNA Extraction from Strawberry",diff:"Medium",time:"1 hr",desc:"Extract visible, spoolable DNA strands from strawberries using simple household chemicals — see genetics with your own eyes!",materials:["3 ripe strawberries","1 tsp salt","½ tsp dish soap","Cold rubbing alcohol","Zip-lock bag","Coffee filter","Tall clear glass","Wooden skewer"],procedure:["Place strawberries + salt + soap in zip-lock bag.","Mash thoroughly for 2 minutes.","Filter mashed mixture through coffee filter into glass.","Hold glass at angle; slowly pour cold alcohol down the side.","Wait 2 minutes — white strands (DNA!) appear at interface.","Use skewer to spool the DNA."],science:"Soap (SDS) disrupts lipid bilayer of cell and nuclear membranes. Salt screens DNA's negative phosphate charges, reducing repulsion. Cold ethanol is less polar, so DNA precipitates out of aqueous solution.",application:"This exact technique starts PCR, CRISPR gene editing, forensic DNA fingerprinting, ancestry tests, and cancer biopsies.",safety:"Alcohol is flammable. No flames. Don't drink the extraction. Wash hands after."},
+  {id:13,class:"9",subject:"Chemistry",title:"pH of Common Liquids",diff:"Easy",time:"1 hr",desc:"Test the pH of everyday liquids and make your own pH indicator from red cabbage.",materials:["Red cabbage","Distilled water","Vinegar","Lemon juice","Baking soda","Milk","Soap","White paper strips"],procedure:["Boil chopped red cabbage in water 10 min. Strain — you have purple pH indicator.","Soak paper strips in indicator; let dry (test strips!).","Test each liquid: dip strip in.","Compare colors: pink/red = acid, green/yellow = base.","Measure pH with scale 1–14."],science:"Red cabbage contains anthocyanins — pH-sensitive pigments that change color due to protonation/deprotonation of the molecule's structure.",application:"pH testing in swimming pools, hospitals (blood pH 7.4), soil testing for agriculture, and industrial manufacturing.",safety:"Be careful with strong acids/bases. Do not taste unknowns."},
+  {id:14,class:"10",subject:"Biology",title:"Transpiration Rate Measurement",diff:"Medium",time:"3 hrs",desc:"Measure how fast a plant loses water through its leaves and what factors affect transpiration.",materials:["Potted plant","Polythene bag","String","Weighing scale","Timer","Petroleum jelly"],procedure:["Weigh plant carefully with pot.","Place polythene bag over plant, seal at base.","Leave in sunlight for 2 hours.","Weigh again — difference = water lost.","Repeat in shade, in wind (fan), with leaf surfaces coated in petroleum jelly.","Compare results."],science:"Transpiration occurs through stomata (tiny pores on leaves). Water moves by cohesion-tension mechanism. Light, temperature, humidity, and wind all affect rate.",application:"Farmers calculate irrigation needs based on transpiration. Architects design green roofs using these principles. Climate models include transpiration data.",safety:"Handle plants carefully. Don't spill water on electrical equipment."},
+];
+
+let selectedClass = "8";
+let selectedSubject = "All";
+let selectedDiff = "All";
+let modalProject = null;
+let modalTabId = "overview";
+let isDark = false;
+const geminiKey = localStorage.getItem("geminiApiKey") || "";
+
+window.onload = () => {
+  renderClassGrid();
+  renderSubjectPills();
+  renderProjects();
+};
+
+function toggleDark(){
+  isDark = !isDark;
+  if(isDark) document.body.setAttribute("data-dark","1");
+  else document.body.removeAttribute("data-dark");
+  document.getElementById("darkBtn").textContent = isDark ? "☀️" : "🌙";
+}
+
+function renderClassGrid(){
+  const el = document.getElementById("classGrid");
+  el.innerHTML = Object.entries(CLASS_DATA).map(([cls,d])=>`
+    <div class="class-card ${cls===selectedClass?"active":""}" onclick="selectClass('${cls}')">
+      <div class="class-card-num">${cls}</div>
+      <div class="class-card-label">Class ${cls}</div>
+      <div class="class-card-count">${d.count} projects</div>
+    </div>`).join("");
+}
+
+function selectClass(cls){
+  selectedClass = cls;
+  selectedSubject = "All";
+  selectedDiff = "All";
+  document.querySelectorAll(".diff-pill-btn, #diffPills .filter-pill").forEach(el=>el.classList.remove("active"));
+  document.querySelector("#diffPills .filter-pill").classList.add("active");
+  renderClassGrid();
+  renderSubjectPills();
+  renderProjects();
+  document.getElementById("projectsGrid").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function renderSubjectPills(){
+  const subjects = ["All", ...CLASS_DATA[selectedClass].subjects];
+  const el = document.getElementById("subjectPills");
+  el.innerHTML = subjects.map(s=>`
+    <div class="filter-pill ${s===selectedSubject?"active":""}" onclick="selectSubject('${s}')">${s}</div>`).join("");
+}
+
+function selectSubject(s){
+  selectedSubject = s;
+  renderSubjectPills();
+  renderProjects();
+}
+
+function selectDiff(d, el){
+  selectedDiff = d;
+  document.querySelectorAll("#diffPills .filter-pill").forEach(p=>p.classList.remove("active"));
+  el.classList.add("active");
+  renderProjects();
+}
+
+function renderProjects(){
+  let filtered = ALL_PROJECTS.filter(p=>p.class===selectedClass);
+  if(selectedSubject !== "All") filtered = filtered.filter(p=>p.subject===selectedSubject);
+  if(selectedDiff !== "All") filtered = filtered.filter(p=>p.diff===selectedDiff);
+  const el = document.getElementById("projectsGrid");
+  if(filtered.length===0){
+    el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--ink2)">
+      <div style="font-size:48px;margin-bottom:16px">🔬</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:8px">No projects found for this filter</div>
+      <div style="font-size:14px">Try a different subject or difficulty — or ask the AI above!</div>
+    </div>`;
+    return;
+  }
+  el.innerHTML = filtered.map(p=>`
+    <div class="project-card">
+      <div class="project-card-header">
+        <div class="project-card-title">${p.title}</div>
+        <span class="diff-badge diff-${p.diff.toLowerCase()}">${p.diff}</span>
+      </div>
+      <div class="project-card-body">
+        <p class="project-card-desc">${p.desc}</p>
+        <div class="project-card-footer">
+          <span class="p-tag">🔬 ${p.subject}</span>
+          <span class="p-tag">⏱ ${p.time}</span>
+          <button class="view-btn" onclick="openModal(ALL_PROJECTS.find(x=>x.id===${p.id}))">View Project →</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+// ── AI HELPER ──
+async function askAI(){
+  const prompt = document.getElementById("aiPrompt").value.trim();
+  if(!prompt) return;
+  const resultEl = document.getElementById("aiResult");
+  if(!geminiKey){
+    resultEl.innerHTML = "⚠️ No API key found. Please go to the <a href='index.html#ai-section' style='color:#67e8f9'>Home page</a> and add your Google AI Studio API key first!";
+    resultEl.classList.add("show");
+    return;
+  }
+  resultEl.innerHTML = `<span class="typing-inline">✨ Gemini is thinking...</span>`;
+  resultEl.classList.add("show");
+  try {
+    let modelName = "models/gemini-1.5-flash";
+    try {
+      const mRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${geminiKey}`);
+      const mData = await mRes.json();
+      if(mData.models) {
+        const valid = mData.models.find(m => m.supportedGenerationMethods?.includes("generateContent") && m.name.includes("gemini"));
+        if(valid) modelName = valid.name;
+      }
+    } catch(err) {}
+
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${geminiKey}`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        contents:[{role:"user",parts:[{text:`You are a helpful science project assistant for Indian school students (NCERT curriculum). 
+The student asks: "${prompt}". 
+Suggest 2-3 specific, practical science projects in 4-5 lines total. 
+Include: project name, what you need, quick steps, what you'll learn. Be encouraging and student-friendly.`}]}],
+        generationConfig:{maxOutputTokens:400,temperature:0.7}
+      })
+    });
+    const data = await res.json();
+    if(data.error){ resultEl.innerHTML = `❌ Error: ${data.error.message}`; return; }
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, couldn't get suggestions!";
+    resultEl.innerHTML = text.replace(/\n/g,"<br/>");
+  } catch(e){
+    resultEl.innerHTML = "❌ Network error. Check connection and try again.";
+  }
+}
+
+// ── MODAL ──
+function openModal(p){
+  modalProject = p; modalTabId = "overview";
+  document.getElementById("modalTitle").textContent = p.title;
+  document.querySelectorAll(".modal-tab").forEach((t,i)=>t.classList.toggle("active",i===0));
+  renderModalBody();
+  document.getElementById("modalOverlay").classList.add("open");
+}
+function closeModal(){ document.getElementById("modalOverlay").classList.remove("open"); }
+function switchTab(id,el){
+  modalTabId=id;
+  document.querySelectorAll(".modal-tab").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active"); renderModalBody();
+}
+function renderModalBody(){
+  const p=modalProject; const b=document.getElementById("modalBody");
+  if(modalTabId==="overview"){
+    b.innerHTML=`<h4>Materials Needed</h4>
+    <div class="materials-list">${p.materials.map(m=>`<span class="mat-chip">✓ ${m}</span>`).join("")}</div>
+    <div class="info-block info-safety">⚠️ <strong>Safety First:</strong> ${p.safety}</div>
+    <h4 style="margin-top:16px">About This Project</h4>
+    <p style="font-size:14px;color:var(--ink2);line-height:1.7">${p.desc}</p>
+    <p style="font-size:13px;color:var(--ink2);margin-top:8px">⏱ Estimated time: <strong>${p.time}</strong></p>`;
+  } else if(modalTabId==="procedure"){
+    b.innerHTML=`<h4 style="margin-bottom:16px">Step-by-Step Procedure</h4>
+    <div class="steps-list">${p.procedure.map((s,i)=>`<div class="step-item"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></div>`).join("")}</div>`;
+  } else {
+    b.innerHTML=`<div class="info-block info-science">🔬 <strong>Scientific Explanation:</strong><br/><br/>${p.science}</div>
+    <div class="info-block info-apply">🌍 <strong>Real-Life Application:</strong><br/><br/>${p.application}</div>`;
+  }
+}
+</script>
+</body>
+</html>

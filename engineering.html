@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Engineering Students – ScienceLab AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#faf5ff;--surface:#ffffff;--surface2:#ede9fe;
+  --ink:#1e0b3d;--ink2:#6d28d9;--ink3:#a78bfa;
+  --accent:#7c3aed;--accent2:#4f46e5;--accent3:#059669;
+  --border:#ddd6fe;--radius:10px;
+  --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+}
+[data-dark]{
+  --bg:#0a0614;--surface:#130d24;--surface2:#1e1235;
+  --ink:#ede9fe;--ink2:#a78bfa;--ink3:#4c1d95;
+  --border:#2d1b5a;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);min-height:100vh;transition:background .3s,color .3s}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font-body);cursor:pointer}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--bg);border-bottom:1px solid var(--border);height:60px;display:flex;align-items:center;padding:0 32px;gap:16px;transition:background .3s}
+.nav-logo{font-family:var(--font-head);font-weight:800;font-size:18px;color:var(--ink);display:flex;align-items:center;gap:8px;text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-back{padding:7px 16px;background:var(--surface);border:1px solid var(--border);border-radius:7px;font-size:12px;font-weight:600;color:var(--ink2);text-decoration:none}
+.nav-sch-link{padding:7px 16px;background:#0891b2;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none}
+.nav-dark{padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;font-size:13px;color:var(--ink2);border:none;margin-left:auto}
+
+/* ── PAGE HERO ── */
+.page-hero{padding:100px 24px 60px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 50%,#4f46e5 100%)}
+.page-hero-circuit{position:absolute;inset:0;opacity:.07;background-image:
+  linear-gradient(0deg,#fff 1px,transparent 1px),
+  linear-gradient(90deg,#fff 1px,transparent 1px),
+  radial-gradient(circle at 25% 50%,#fff 1px,transparent 1px),
+  radial-gradient(circle at 75% 50%,#fff 1px,transparent 1px);
+  background-size:60px 60px,60px 60px,60px 60px,60px 60px;pointer-events:none}
+.page-hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:50px;font-size:12px;font-weight:600;color:#fff;margin-bottom:20px}
+.page-hero h1{font-family:var(--font-head);font-size:clamp(36px,6vw,72px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:16px}
+.page-hero h1 em{color:#c4b5fd;font-style:normal}
+.page-hero p{font-size:17px;color:rgba(255,255,255,.8);max-width:560px;margin:0 auto 32px;line-height:1.7;font-weight:300}
+.page-hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-item strong{display:block;font-family:var(--font-head);font-size:28px;font-weight:800;color:#fff}
+.stat-item span{font-size:12px;color:rgba(255,255,255,.7)}
+
+/* ── CONTAINER ── */
+.container{max-width:1160px;margin:0 auto;padding:60px 24px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-title{font-family:var(--font-head);font-size:clamp(24px,4vw,38px);font-weight:800;color:var(--ink);line-height:1.15;margin-bottom:10px}
+.section-sub{font-size:15px;color:var(--ink2);font-weight:300;line-height:1.7;margin-bottom:28px}
+
+/* ── BRANCH SELECTOR ── */
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:20px}
+.branch-card{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:border-color .15s,transform .15s;text-align:center}
+.branch-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.branch-card.active{border-color:var(--accent);background:var(--surface2)}
+.branch-icon{font-size:32px;margin-bottom:8px;display:block}
+.branch-name{font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--ink);line-height:1.3}
+.branch-count{font-size:11px;color:var(--ink2);margin-top:4px}
+
+/* ── YEAR FILTER ── */
+.year-grid{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.year-pill{padding:8px 20px;border-radius:50px;border:2px solid var(--border);font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;background:var(--surface);transition:.15s}
+.year-pill:hover,.year-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ── FILTER ── */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.filter-pill{padding:7px 16px;border-radius:50px;border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;background:var(--surface);transition:.15s}
+.filter-pill:hover,.filter-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ── PROJECT CARDS ── */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;margin-top:16px}
+.eng-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.eng-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(124,58,237,.15)}
+.eng-card-top{padding:20px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.eng-card-title{font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--ink);line-height:1.3;flex:1}
+.eng-card-badges{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.badge{padding:3px 9px;border-radius:4px;font-size:11px;font-weight:700}
+.badge-mini{background:#ede9fe;color:#6d28d9}
+.badge-final{background:#fef3c7;color:#d97706}
+.badge-hard{background:#fee2e2;color:#dc2626}
+.badge-medium{background:#fef9c3;color:#854d0e}
+.badge-easy{background:#dcfce7;color:#15803d}
+.eng-card-body{padding:12px 20px 20px}
+.eng-card-desc{font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:14px}
+.eng-card-tech{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tech-tag{padding:3px 10px;background:var(--surface2);border-radius:4px;font-size:11px;font-weight:600;color:var(--accent);border:1px solid var(--border)}
+.eng-card-footer{display:flex;gap:8px;align-items:center}
+.meta-tag{padding:3px 9px;font-size:11px;color:var(--ink2);background:var(--surface2);border-radius:4px}
+.view-btn{margin-left:auto;padding:8px 18px;background:var(--accent);color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.view-btn:hover{opacity:.85}
+
+/* ── AI PROJECT GENERATOR ── */
+.ai-generator{background:linear-gradient(135deg,#1e0b3d,#4c1d95,#312e81);border-radius:16px;padding:36px;margin:40px 0;color:#fff;position:relative;overflow:hidden}
+.ai-generator::before{content:"";position:absolute;top:-50%;right:-20%;width:300px;height:300px;background:radial-gradient(circle,rgba(167,139,250,.2),transparent);pointer-events:none}
+.ai-generator h3{font-family:var(--font-head);font-size:24px;font-weight:800;margin-bottom:8px}
+.ai-generator p{font-size:14px;opacity:.8;margin-bottom:24px;line-height:1.7;max-width:500px}
+.ai-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.ai-select{padding:11px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-family:var(--font-body);outline:none}
+.ai-select option{background:#1e0b3d;color:#fff}
+.ai-textarea{grid-column:1/-1;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-family:var(--font-body);resize:none;outline:none;height:80px}
+.ai-textarea::placeholder{color:rgba(255,255,255,.4)}
+.ai-generate-btn{grid-column:1/-1;padding:13px 24px;background:#c4b5fd;color:#1e0b3d;border:none;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;transition:opacity .15s}
+.ai-generate-btn:hover{opacity:.9}
+.ai-result{margin-top:16px;padding:20px;background:rgba(255,255,255,.08);border-radius:10px;font-size:14px;line-height:1.8;display:none;border:1px solid rgba(255,255,255,.15)}
+.ai-result.show{display:block}
+.ai-result h4{color:#c4b5fd;font-size:15px;margin-bottom:8px;font-family:var(--font-head)}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border-radius:16px;width:100%;max-width:760px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;transform:translateY(20px);transition:transform .2s}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-header{padding:24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;background:linear-gradient(135deg,#4c1d95,#7c3aed)}
+.modal-title{font-family:var(--font-head);font-size:18px;font-weight:800;color:#fff;flex:1;line-height:1.3}
+.modal-close{background:rgba(255,255,255,.2);border:none;font-size:18px;color:#fff;cursor:pointer;border-radius:6px;padding:4px 8px;line-height:1}
+.modal-tabs{display:flex;border-bottom:1px solid var(--border);padding:0 24px;overflow-x:auto}
+.modal-tab{padding:12px 16px;font-size:13px;font-weight:500;color:var(--ink2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap}
+.modal-tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.modal-body{padding:24px;overflow-y:auto;flex:1}
+.modal-body h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:10px}
+.comp-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.comp-chip{padding:5px 12px;background:var(--surface2);border-radius:4px;font-size:12px;color:var(--ink);border:1px solid var(--border);font-family:'DM Mono',monospace;font-family:var(--font-body)}
+.steps-list{display:flex;flex-direction:column;gap:14px}
+.step-item{display:flex;gap:14px}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:14px;color:var(--ink);line-height:1.65;padding-top:5px}
+.info-block{padding:14px 16px;border-radius:8px;margin-bottom:14px;font-size:14px;line-height:1.7}
+.info-tech{background:#ede9fe;border-left:3px solid #7c3aed;color:#4c1d95}
+.info-scope{background:#f0fdf4;border-left:3px solid #059669;color:#065f46}
+.info-future{background:#fdf4ff;border-left:3px solid #a21caf;color:#701a75}
+[data-dark] .info-tech{background:#1e1235;color:#c4b5fd}
+[data-dark] .info-scope{background:#14281a;color:#86efac}
+[data-dark] .info-future{background:#2a0d2e;color:#f0abfc}
+
+/* ── FOOTER ── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:32px 24px;text-align:center}
+.footer-logo{font-family:var(--font-head);font-size:18px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.footer-logo span{color:var(--accent)}
+.footer-links{display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.footer-links a{font-size:13px;color:var(--ink2);text-decoration:none;padding:4px 12px;border-radius:6px;border:1px solid var(--border)}
+.footer-links a:hover{border-color:var(--accent);color:var(--accent)}
+footer p{font-size:13px;color:var(--ink2)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){
+  nav{padding:0 16px}
+  .branch-grid{grid-template-columns:repeat(3,1fr)}
+  .ai-form{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">🔬 Science<span>Lab</span></a>
+  <a href="index.html" class="nav-back">← Home</a>
+  <a href="school.html" class="nav-sch-link">🏫 School →</a>
+  <button class="nav-dark" id="darkBtn" onclick="toggleDark()">🌙</button>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-circuit"></div>
+  <div class="page-hero-badge">⚙️ Engineering Students Portal</div>
+  <h1>Engineering Projects<br/>Powered by <em>Gemini AI</em></h1>
+  <p>B.Tech / B.E. / Diploma mini-projects and final year projects across all engineering branches — from IoT to ML to Civil Engineering.</p>
+  <div class="page-hero-stats">
+    <div class="stat-item"><strong>200+</strong><span>Eng. Projects</span></div>
+    <div class="stat-item"><strong>8</strong><span>Branches</span></div>
+    <div class="stat-item"><strong>4</strong><span>Years / Sem</span></div>
+    <div class="stat-item"><strong>AI</strong><span>Gemini Powered</span></div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <!-- AI PROJECT GENERATOR -->
+  <div class="ai-generator">
+    <h3>🤖 AI Project Idea Generator</h3>
+    <p>Tell Gemini your branch, year, and any interests — it'll generate a unique final year project idea with tech stack, scope, and implementation steps!</p>
+    <div class="ai-form">
+      <select class="ai-select" id="aiBranch">
+        <option value="">Select Branch</option>
+        <option>Computer Science (CSE)</option>
+        <option>Electronics & Communication (ECE)</option>
+        <option>Electrical Engineering (EE)</option>
+        <option>Mechanical Engineering (ME)</option>
+        <option>Civil Engineering (CE)</option>
+        <option>Information Technology (IT)</option>
+        <option>Chemical Engineering</option>
+        <option>Biomedical Engineering</option>
+      </select>
+      <select class="ai-select" id="aiYear">
+        <option value="">Select Year</option>
+        <option>1st Year (Basic Projects)</option>
+        <option>2nd Year (Mini Project)</option>
+        <option>3rd Year (Major Mini Project)</option>
+        <option>4th Year (Final Year Project)</option>
+        <option>Diploma (Any Year)</option>
+      </select>
+      <textarea class="ai-textarea" id="aiInterest" placeholder="Describe your interests or technologies (e.g. IoT, machine learning, renewable energy, smart cities, healthcare...)"></textarea>
+      <button class="ai-generate-btn" onclick="generateProject()">⚡ Generate Project Ideas with Gemini AI</button>
+    </div>
+    <div class="ai-result" id="aiResult"></div>
+  </div>
+
+  <!-- BRANCH SELECTOR -->
+  <div class="section-label">Filter by Branch</div>
+  <div class="section-title">Choose Your Engineering Branch</div>
+  <div class="branch-grid" id="branchGrid"></div>
+
+  <!-- YEAR FILTER -->
+  <div style="margin-top:36px">
+    <div class="section-label">Project Year / Level</div>
+    <div class="year-grid" id="yearFilter">
+      <div class="year-pill active" onclick="selectYear('All',this)">All Years</div>
+      <div class="year-pill" onclick="selectYear('Mini',this)">Mini Projects</div>
+      <div class="year-pill" onclick="selectYear('Major',this)">Major Projects</div>
+      <div class="year-pill" onclick="selectYear('Final',this)">Final Year</div>
+    </div>
+  </div>
+
+  <!-- DIFFICULTY -->
+  <div>
+    <div class="section-label">Difficulty</div>
+    <div class="filter-bar" id="diffFilter">
+      <div class="filter-pill active" onclick="selectDiff('All',this)">All Levels</div>
+      <div class="filter-pill" onclick="selectDiff('Easy',this)">🟢 Easy</div>
+      <div class="filter-pill" onclick="selectDiff('Medium',this)">🟡 Medium</div>
+      <div class="filter-pill" onclick="selectDiff('Hard',this)">🔴 Advanced</div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="projects-grid" id="projectsGrid"></div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Science<span>Lab</span> AI</div>
+  <p>Engineering project ideas for B.Tech, B.E., and Diploma students · Powered by Google Gemini AI</p>
+  <div class="footer-links">
+    <a href="index.html">🏠 Home</a>
+    <a href="school.html">🏫 School</a>
+    <a href="engineering.html">⚙️ Engineering</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('overview',this)">📋 Overview</button>
+      <button class="modal-tab" onclick="switchTab('implementation',this)">💻 Implementation</button>
+      <button class="modal-tab" onclick="switchTab('scope',this)">🚀 Scope</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const BRANCHES = [
+  {id:"CSE",name:"Computer Science",icon:"💻",count:42},
+  {id:"ECE",name:"Electronics & Comm.",icon:"📡",count:38},
+  {id:"EE",name:"Electrical Eng.",icon:"⚡",count:30},
+  {id:"ME",name:"Mechanical Eng.",icon:"⚙️",count:35},
+  {id:"CE",name:"Civil Engineering",icon:"🏗️",count:28},
+  {id:"IT",name:"Info. Technology",icon:"🌐",count:36},
+  {id:"CHEM",name:"Chemical Eng.",icon:"🧪",count:22},
+  {id:"BIO",name:"Biomedical Eng.",icon:"🫀",count:20},
+];
+
+const ALL_PROJECTS = [
+  // CSE
+  {id:1,branch:"CSE",title:"Smart Attendance System using Face Recognition",year:"Final",diff:"Hard",time:"3 months",desc:"Build a real-time facial recognition attendance system using Python, OpenCV, and DeepFace. Captures frames from webcam, identifies registered students, logs attendance to CSV/database automatically.",tech:["Python","OpenCV","DeepFace","SQLite","Tkinter"],components:["Webcam","Laptop/Raspberry Pi","SQLite DB","Python 3.9+"],implementation:["Set up Python environment with OpenCV and DeepFace libraries.","Collect 50+ photos per student for training dataset.","Train recognition model using DeepFace.verify().","Build GUI with Tkinter for registration and attendance view.","Integrate with SQLite for persistent attendance storage.","Test accuracy with 20+ students in varying lighting.","Generate PDF attendance reports."],scope:"Can be extended with anti-spoofing detection, cloud sync, RFID backup, and mobile app integration.",future:"Add emotion detection, integrate with college ERP, voice announcement of name on detection.",safety:"Privacy compliance needed. Get consent before capturing faces."},
+  {id:2,branch:"CSE",title:"Hospital Appointment Chatbot",year:"Mini",diff:"Medium",time:"1 month",desc:"AI-powered chatbot for hospital appointment booking using NLP. Understands natural language, checks doctor availability, books appointments, sends SMS confirmations.",tech:["Python","Flask","NLTK","Twilio API","SQLite"],components:["Python Flask backend","NLTK NLP library","SQLite database","Twilio SMS API"],implementation:["Design intent-response pairs for appointment booking flow.","Build NLP engine using NLTK for intent classification.","Create doctor/slot database schema in SQLite.","Build Flask API endpoints for chatbot responses.","Integrate Twilio for SMS confirmation.","Deploy on local server or Heroku."],scope:"Natural language appointment booking reduces hospital reception load by 60%.",future:"Add multilingual support (Hindi/Tamil), voice interface, WhatsApp integration.",safety:"Secure patient data with encryption. HIPAA-lite compliance for student project."},
+  {id:3,branch:"CSE",title:"Plant Disease Detection using CNN",year:"Final",diff:"Hard",time:"4 months",desc:"Deep learning model to detect crop diseases from leaf images. Trained on PlantVillage dataset (50k+ images) with 95%+ accuracy. Mobile app interface for farmers in the field.",tech:["TensorFlow","Keras","CNN","Python","Flutter","PlantVillage Dataset"],components:["PlantVillage dataset","Google Colab (training)","TensorFlow Lite","Android/iOS device"],implementation:["Download and preprocess PlantVillage dataset (38 disease classes).","Build CNN architecture: Conv layers → Pooling → Dropout → Dense.","Train on Google Colab GPU for 50 epochs.","Achieve >93% validation accuracy.","Convert to TensorFlow Lite for mobile.","Build Flutter app with camera integration.","Test on real plant images."],scope:"Directly impacts 600M Indian farmers. Reduces crop loss by early disease detection.",future:"Drone-mounted detection, satellite imagery integration, voice output in local languages.",safety:"Validate with agricultural expert before farmer deployment."},
+  // ECE
+  {id:4,branch:"ECE",title:"Smart Home Automation with ESP32",year:"Mini",diff:"Medium",time:"6 weeks",desc:"Control home appliances (lights, fan, AC) via smartphone app and voice commands using ESP32 microcontroller, MQTT protocol, and custom Android app.",tech:["ESP32","Arduino IDE","MQTT","Android Studio","Relay Module","Blynk/Firebase"],components:["ESP32 Dev Board","4-channel relay module","DHT22 sensor","IR remote receiver","Android phone","Wi-Fi router"],implementation:["Wire relay module to ESP32 GPIO pins.","Connect DHT22 for temperature/humidity monitoring.","Program ESP32 with Arduino IDE + MQTT library.","Set up Mosquitto MQTT broker on Raspberry Pi or PC.","Build Android app with toggle controls.","Add Google Assistant integration via IFTTT.","Test appliance control from 50m range."],scope:"Full smart home solution; scalable to 20+ devices per ESP32.",future:"Add energy monitoring, auto-scheduling, security camera integration.",safety:"High-voltage relay handling requires electrical safety. Adult supervision."},
+  {id:5,branch:"ECE",title:"Gesture-Controlled Robotic Arm",year:"Final",diff:"Hard",time:"3 months",desc:"A robotic arm controlled by hand gestures using MPU-6050 accelerometer/gyroscope glove. Real-time wireless communication via NRF24L01. 4-DOF arm with servo motors.",tech:["Arduino Mega","MPU-6050","NRF24L01","Servo Motors","3D Printing"],components:["Arduino Mega x2","MPU-6050 IMU sensor","4x servo motors","NRF24L01 wireless module","3D-printed arm parts or MDF","Flex sensors (optional)"],implementation:["Design 4-DOF arm: shoulder, elbow, wrist, gripper.","3D print or cut MDF arm components.","Assemble servos at each joint.","Wire MPU-6050 to transmitter Arduino glove.","Program Kalman filter for stable angle readings.","Set up NRF24L01 bidirectional communication.","Map hand angles to servo angles.","Test pick-and-place accuracy."],scope:"Applicable in hazardous environment robots, prosthetics research, manufacturing automation.",future:"Add force feedback, VR integration, computer vision for autonomous pick.",safety:"Secure servo wires. Keep fingers clear of moving joints during testing."},
+  // ME
+  {id:6,branch:"ME",title:"Automatic Water Level Controller",year:"Mini",diff:"Easy",time:"3 weeks",desc:"Automatic water pump controller using ultrasonic sensor, Arduino, and relay. Fills tank to set level, stops pump, prevents overflow and dry-run damage.",tech:["Arduino Uno","HC-SR04","Relay","LCD Display","Motor Pump"],components:["Arduino Uno","HC-SR04 ultrasonic sensor","5V relay module","16x2 LCD with I2C","Water pump (12V DC)","Float switch (backup)"],implementation:["Mount ultrasonic sensor at tank top pointing down.","Calculate distance = water level (sensor height - measured).","Program Arduino: pump ON when level <20%, OFF at >90%.","Connect relay to control pump.","Display level on LCD with percentage.","Add buzzer for overflow alert.","Test with real water tank."],scope:"Saves up to 40% water in apartments. Prevents motor burnout.",future:"IoT monitoring with mobile alerts, solar panel integration, multi-tank support.",safety:"Waterproof all electrical connections near water. Ground the pump motor."},
+  {id:7,branch:"ME",title:"Solar Tracker System (Dual Axis)",year:"Major",diff:"Hard",time:"2 months",desc:"Dual-axis solar panel tracker using LDR sensors and servo motors. Follows sun across sky, increasing energy output by 35-40% compared to fixed panels.",tech:["Arduino","LDR Sensors","Servo Motors","Solar Panel","Battery","Charge Controller"],components:["30W solar panel","2x servo motors","4x LDR sensors","Arduino Uno","12V battery","PWM charge controller","Aluminum mounting frame"],implementation:["Build aluminum mounting frame with 2 axes.","Attach servos for azimuth (horizontal) and elevation (vertical) control.","Place 4 LDRs in cross pattern — compare adjacent readings.","Arduino PID algorithm adjusts servos to balance LDR readings.","Connect panel to battery via charge controller.","Log voltage/current every 30 minutes.","Compare output with fixed panel."],scope:"Dual-axis tracking improves solar efficiency by 35–40%. Perfect for off-grid systems.",future:"GPS-based astronomical tracking, wind protection stowing, cloud detection.",safety:"Secure mounting in wind. Disconnect panel during wiring. Wear UV-protected eyewear."},
+  // EE
+  {id:8,branch:"EE",title:"Smart Energy Meter with IoT",year:"Final",diff:"Hard",time:"3 months",desc:"IoT-based smart energy meter that measures real-time power consumption, sends data to cloud dashboard, detects theft, and sends monthly billing to homeowner's phone.",tech:["ESP32","PZEM-004T","MQTT","Node-RED","InfluxDB","Grafana"],components:["ESP32","PZEM-004T power meter module","Current transformer (CT)","Raspberry Pi for server","OLED display","Mini PCB"],implementation:["Wire PZEM-004T to ESP32 via UART.","Measure voltage, current, power factor, kWh in real-time.","Publish readings to MQTT broker every 30 seconds.","Store in InfluxDB time-series database.","Create Grafana dashboard with live graphs.","Implement tamper detection (sudden current jump).","Send WhatsApp bill via Twilio at month end."],scope:"Replaces manual meter reading. Real-time alerts reduce energy wastage by 20%.",future:"Differential tariff rates, grid-tie inverter monitoring, demand forecasting with ML.",safety:"High-voltage mains connection requires licensed electrician sign-off for student project."},
+  // CE
+  {id:9,branch:"CE",title:"Concrete Crack Detection using Image Processing",year:"Final",diff:"Medium",time:"2 months",desc:"AI-powered concrete crack detection from drone/camera images using deep learning. Classifies crack type (hairline, structural), measures width, generates inspection report automatically.",tech:["Python","YOLOv8","OpenCV","Drone Camera","Django","PostgreSQL"],components:["Drone with 4K camera (or smartphone)","Google Colab for training","Python 3.10+","Django web server","PostgreSQL database"],implementation:["Collect 2000+ concrete images with/without cracks.","Label using Roboflow annotation tool.","Train YOLOv8 model on crack detection.","Measure crack width using pixel calibration.","Build Django web app for image upload and result.","Generate PDF inspection report with marked images.","Test on real building facades."],scope:"Reduces bridge/building inspection costs by 70%. Prevents structural failures.",future:"Real-time drone autonomous inspection, 3D crack mapping, integration with BIM software.",safety:"Drone operations require DGCA compliance in India. Do ground testing first."},
+  // IT
+  {id:10,branch:"IT",title:"Blockchain-Based Certificate Verification",year:"Final",diff:"Hard",time:"4 months",desc:"Decentralized system for issuing and verifying academic certificates on Ethereum blockchain. Eliminates fake degrees — employers scan QR code to verify authenticity instantly.",tech:["Solidity","Ethereum","Web3.js","React","IPFS","MetaMask"],components:["Ethereum Testnet (Goerli)","MetaMask wallet","IPFS for document storage","React frontend","Node.js backend","Hardhat for contract development"],implementation:["Write Solidity smart contract for certificate issuance.","Deploy to Ethereum Goerli testnet with Hardhat.","Store certificate PDF on IPFS; save hash on blockchain.","Build college admin portal (React) for bulk issuance.","Generate QR code containing blockchain transaction ID.","Build employer verification portal — QR scan shows certificate.","Test with sample 50 certificates."],scope:"Eliminates certificate fraud. Immutable, permanent, decentralized verification.",future:"Multi-chain support, NFT certificates, integration with National Academic Depository (NAD).",safety:"Never store private keys in code. Use environment variables for all secrets."},
+];
+
+let selectedBranch = "CSE";
+let selectedYear = "All";
+let selectedDiff = "All";
+let modalProject = null;
+let modalTabId = "overview";
+let isDark = false;
+const geminiKey = localStorage.getItem("geminiApiKey") || "";
+
+window.onload = () => {
+  renderBranchGrid();
+  renderProjects();
+};
+
+function toggleDark(){
+  isDark = !isDark;
+  if(isDark) document.body.setAttribute("data-dark","1");
+  else document.body.removeAttribute("data-dark");
+  document.getElementById("darkBtn").textContent = isDark ? "☀️" : "🌙";
+}
+
+function renderBranchGrid(){
+  const el = document.getElementById("branchGrid");
+  el.innerHTML = BRANCHES.map(b=>`
+    <div class="branch-card ${b.id===selectedBranch?"active":""}" onclick="selectBranch('${b.id}')">
+      <span class="branch-icon">${b.icon}</span>
+      <div class="branch-name">${b.name}</div>
+      <div class="branch-count">${b.count} projects</div>
+    </div>`).join("");
+}
+
+function selectBranch(id){
+  selectedBranch = id;
+  selectedYear = "All"; selectedDiff = "All";
+  document.querySelectorAll("#yearFilter .year-pill").forEach(p=>p.classList.remove("active"));
+  document.querySelector("#yearFilter .year-pill").classList.add("active");
+  document.querySelectorAll("#diffFilter .filter-pill").forEach(p=>p.classList.remove("active"));
+  document.querySelector("#diffFilter .filter-pill").classList.add("active");
+  renderBranchGrid();
+  renderProjects();
+  document.getElementById("projectsGrid").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function selectYear(y, el){
+  selectedYear = y;
+  document.querySelectorAll("#yearFilter .year-pill").forEach(p=>p.classList.remove("active"));
+  el.classList.add("active");
+  renderProjects();
+}
+
+function selectDiff(d, el){
+  selectedDiff = d;
+  document.querySelectorAll("#diffFilter .filter-pill").forEach(p=>p.classList.remove("active"));
+  el.classList.add("active");
+  renderProjects();
+}
+
+function renderProjects(){
+  let filtered = ALL_PROJECTS.filter(p=>p.branch===selectedBranch);
+  if(selectedYear !== "All") filtered = filtered.filter(p=>p.year===selectedYear);
+  if(selectedDiff !== "All") filtered = filtered.filter(p=>p.diff===selectedDiff);
+  const el = document.getElementById("projectsGrid");
+  if(filtered.length === 0){
+    el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--ink2)">
+      <div style="font-size:48px;margin-bottom:16px">⚙️</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:8px">No projects for this filter combo</div>
+      <div style="font-size:14px">Use the AI Generator above to create a custom project idea!</div>
+    </div>`;
+    return;
+  }
+  el.innerHTML = filtered.map(p=>`
+    <div class="eng-card">
+      <div class="eng-card-top">
+        <div class="eng-card-title">${p.title}</div>
+        <div class="eng-card-badges">
+          <span class="badge badge-${p.year==='Final'?'final':'mini'}">${p.year} Year</span>
+          <span class="badge badge-${p.diff.toLowerCase()}">${p.diff}</span>
+        </div>
+      </div>
+      <div class="eng-card-body">
+        <p class="eng-card-desc">${p.desc}</p>
+        <div class="eng-card-tech">${p.tech.map(t=>`<span class="tech-tag">${t}</span>`).join("")}</div>
+        <div class="eng-card-footer">
+          <span class="meta-tag">⏱ ${p.time}</span>
+          <span class="meta-tag">🔧 ${p.branch}</span>
+          <button class="view-btn" onclick="openModal(ALL_PROJECTS.find(x=>x.id===${p.id}))">View Details →</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+// ── AI GENERATOR ──
+async function generateProject(){
+  const branch = document.getElementById("aiBranch").value;
+  const year = document.getElementById("aiYear").value;
+  const interest = document.getElementById("aiInterest").value.trim();
+  const resultEl = document.getElementById("aiResult");
+
+  if(!geminiKey){
+    resultEl.innerHTML = `<h4>⚠️ API Key Required</h4>Please go to the <a href="index.html" style="color:#c4b5fd">Home page</a> and add your Google AI Studio API key first!`;
+    resultEl.classList.add("show"); return;
+  }
+  if(!branch){
+    resultEl.innerHTML = `<h4>⚠️ Select Your Branch</h4>Please choose your engineering branch first.`;
+    resultEl.classList.add("show"); return;
+  }
+
+  resultEl.innerHTML = `<h4>⚡ Gemini AI is generating your project idea...</h4>`;
+  resultEl.classList.add("show");
+
+  const prompt = `You are a helpful engineering project guide for Indian B.Tech/Diploma students.
+Generate 2 unique, practical ${year || "engineering"} project ideas for a ${branch} student.
+Student's interests/technologies: ${interest || "general engineering"}.
+
+For each project include:
+1. 🎯 Project Title
+2. 📝 Brief Description (2 lines)
+3. 🛠️ Tech Stack / Components needed
+4. 📋 Key implementation steps (3-4 points)
+5. 🚀 Real-world impact / scope
+6. ⏱️ Estimated completion time
+
+Make it practical for an Indian college lab setting. Be specific and encouraging!`;
+
+  try {
+    let modelName = "models/gemini-1.5-flash";
+    try {
+      const mRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${geminiKey}`);
+      const mData = await mRes.json();
+      if(mData.models) {
+        const valid = mData.models.find(m => m.supportedGenerationMethods?.includes("generateContent") && m.name.includes("gemini"));
+        if(valid) modelName = valid.name;
+      }
+    } catch(err) {}
+
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${geminiKey}`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        contents:[{role:"user",parts:[{text:prompt}]}],
+        generationConfig:{maxOutputTokens:800,temperature:0.8}
+      })
+    });
+    const data = await res.json();
+    if(data.error){resultEl.innerHTML=`<h4>❌ Error: ${data.error.message}</h4>`;return;}
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "Couldn't generate ideas. Try again!";
+    resultEl.innerHTML = `<h4>✨ Gemini Generated Project Ideas for You:</h4>` + text.replace(/\n/g,"<br/>").replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>");
+  } catch(e){
+    resultEl.innerHTML = `<h4>❌ Network Error</h4>Check connection and try again.`;
+  }
+}
+
+// ── MODAL ──
+function openModal(p){
+  modalProject = p; modalTabId = "overview";
+  document.getElementById("modalTitle").textContent = p.title;
+  document.querySelectorAll(".modal-tab").forEach((t,i)=>t.classList.toggle("active",i===0));
+  renderModalBody();
+  document.getElementById("modalOverlay").classList.add("open");
+}
+function closeModal(){ document.getElementById("modalOverlay").classList.remove("open"); }
+function switchTab(id,el){
+  modalTabId=id;
+  document.querySelectorAll(".modal-tab").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active"); renderModalBody();
+}
+function renderModalBody(){
+  const p=modalProject; const b=document.getElementById("modalBody");
+  if(modalTabId==="overview"){
+    b.innerHTML=`<h4>Components & Tech Stack</h4>
+    <div class="comp-list">${p.components.map(c=>`<span class="comp-chip">📦 ${c}</span>`).join("")}</div>
+    <h4 style="margin-top:16px">Technologies Used</h4>
+    <div class="comp-list">${p.tech.map(t=>`<span class="comp-chip" style="color:var(--accent);border-color:var(--accent)">⚡ ${t}</span>`).join("")}</div>
+    <p style="font-size:14px;color:var(--ink2);line-height:1.7;margin-top:16px">${p.desc}</p>
+    <p style="font-size:13px;color:var(--ink2);margin-top:8px">⏱ Estimated time: <strong>${p.time}</strong></p>`;
+  } else if(modalTabId==="implementation"){
+    b.innerHTML=`<h4 style="margin-bottom:16px">Implementation Steps</h4>
+    <div class="steps-list">${p.implementation.map((s,i)=>`<div class="step-item"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></div>`).join("")}</div>`;
+  } else {
+    b.innerHTML=`<div class="info-block info-tech">⚡ <strong>Project Scope & Impact:</strong><br/><br/>${p.scope}</div>
+    <div class="info-block info-future">🚀 <strong>Future Enhancements:</strong><br/><br/>${p.future}</div>
+    <div class="info-block info-scope">🛡️ <strong>Safety & Ethics:</strong><br/><br/>${p.safety}</div>`;
+  }
+}
+</script>
+</body>
+</html>
